@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz tres meses 💖</title>
+<style>
+  body {
+    background: linear-gradient(135deg, #FFB6A1, #FFC1CC, #FFD1DC);
+    background-size: 400% 400%;
+    animation: fondo 15s ease infinite;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    text-align: center;
+    color: #fff;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  @keyframes fondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1 { font-size: 3em; text-shadow: 3px 3px 10px rgba(0,0,0,0.3); }
+  p { font-size: 1.5em; margin-top: 20px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3); }
+
+  .romantico {
+    font-size: 1.3em;
+    margin-top: 15px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.6em;
+  }
+
+  .corazon {
+    position: absolute;
+    color: #FFDEE1;
+    font-size: 2em;
+    animation: flotar 6s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes flotar {
+    0% {transform: translateY(100vh) scale(0.5);}
+    100% {transform: translateY(-10vh) scale(1);}
+  }
+
+  .mensaje {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    color: #fff;
+    font-size: 1em;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<h1>💞 ¡Feliz tres meses, MI AMORRRRRR! 💕</h1>
+<p>Aunque la distancia nos separe, mi corazón está contigo 💖</p>
+
+<div class="romantico">
+ Estos tres meses han sido  speciales, incluso estando lejos <br>
+  Extraño tus abrazos tus besos😼, pero cada llamada tuya hace que la distancia se sienta más corta. <br>
+  Espero con ansias el momento en que podamos estar juntos de nuevo, <br>
+  mientras tanto, recuerda que te amo   y te pienso todos los días 💞
+</div>
+
+<audio id="musica" autoplay loop>
+  <source src="1.mp3" type="audio/mpeg">
+  Tu navegador no soporta audio HTML5.
+</audio>
+
+<div class="mensaje" id="mensaje"></div>
+
+<script>
+// Crear corazones flotantes
+for (let i = 0; i < 40; i++) {
+  const corazon = document.createElement("div");
+  corazon.classList.add("corazon");
+  corazon.style.left = Math.random() * 100 + "vw";
+  corazon.style.animationDuration = (3 + Math.random() * 5) + "s";
+  corazon.textContent = "💖";
+  document.body.appendChild(corazon);
+}
+
+// Intentar reproducir automáticamente
+const musica = document.getElementById('musica');
+const mensaje = document.getElementById('mensaje');
+
+musica.play().then(() => {
+  mensaje.textContent = "";
+}).catch(() => {
+  mensaje.textContent = "🎵 Da clic en cualquier parte para activar la música 💗";
+  document.body.addEventListener('click', () => {
+    musica.play();
+    mensaje.textContent = "";
+  }, { once: true });
+});
+</script>
+
+</body>
+</html>
